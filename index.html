@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A stunning, interactive love and birthday celebration — memories, wishes, music, and confetti, all in one glowing page." />
+  <meta name="theme-color" content="#663399" />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Forever & Always — A Birthday Celebration" />
+  <meta property="og:description" content="A little corner of the internet, made with love." />
+  <meta property="og:type" content="website" />
+
+  <title>Forever & Always — A Birthday Celebration</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!--
+    Forever & Always — A Love & Birthday Celebration
+    A single-page, fully responsive, glassmorphism-themed experience.
+    Structure: Hero · Countdown · Timeline · Collage · Message Wall · Music · Footer
+  -->
+
+  <a href="#hero" class="skip-link">Skip to content</a>
+
+  <div class="page">
+    <!-- Animated particle canvas sits behind everything -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top navigation -->
+    <header class="nav" id="nav">
+      <a href="#hero" class="nav__brand" aria-label="Back to top">
+        <span class="nav__heart" aria-hidden="true">❤</span>
+        <span class="nav__brand-text">Forever&nbsp;&amp;&nbsp;Always</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#countdown" class="nav__link">Countdown</a>
+        <a href="#timeline" class="nav__link">Our Story</a>
+        <a href="#collage" class="nav__link">Moments</a>
+        <a href="#wall" class="nav__link">Wishes</a>
+        <a href="#music" class="nav__link">Playlist</a>
+      </nav>
+
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light and dark mode" aria-pressed="false">
+        <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
+        <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
+      </button>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="hero__content glass">
+        <p class="hero__eyebrow" data-reveal>A little corner of the internet, just for you</p>
+        <h1 class="hero__title">
+          <span class="hero__line" data-stagger>Happy</span>
+          <span class="hero__line hero__line--accent" data-stagger>Birthday,</span>
+          <span class="hero__line" data-stagger>My&nbsp;Love</span>
+        </h1>
+        <p class="hero__subtitle" data-reveal>
+          Every day with you is a celebration — but today, the whole world gets to shine a little brighter.
+        </p>
+
+        <div class="hero__actions" data-reveal>
+          <button class="btn btn--primary" id="confetti-btn">
+            <span>Celebrate&nbsp;🎉</span>
+          </button>
+          <a href="#timeline" class="btn btn--ghost">Read our story</a>
+        </div>
+      </div>
+
+      <a href="#countdown" class="scroll-cue" aria-label="Scroll down">
+        <span class="scroll-cue__text">Scroll</span>
+        <span class="scroll-cue__mouse" aria-hidden="true"><span class="scroll-cue__dot"></span></span>
+      </a>
+    </section>
+
+    <!-- ============ COUNTDOWN ============ -->
+    <section class="section countdown" id="countdown">
+      <div class="section__head" data-reveal>
+        <h2 class="section__title">Counting down to your special day</h2>
+        <p class="section__lead">The anticipation is half the magic.</p>
+      </div>
+
+      <div class="countdown__grid glass" data-reveal role="timer" aria-live="polite">
+        <div class="countdown__unit">
+          <span class="countdown__value" id="cd-days">00</span>
+          <span class="countdown__label">Days</span>
+        </div>
+        <div class="countdown__unit">
+          <span class="countdown__value" id="cd-hours">00</span>
+          <span class="countdown__label">Hours</span>
+        </div>
+        <div class="countdown__unit">
+          <span class="countdown__value" id="cd-mins">00</span>
+          <span class="countdown__label">Minutes</span>
+        </div>
+        <div class="countdown__unit">
+          <span class="countdown__value" id="cd-secs">00</span>
+          <span class="countdown__label">Seconds</span>
+        </div>
+      </div>
+      <p class="countdown__note" id="countdown-note" data-reveal></p>
+    </section>
+
+    <!-- ============ TIMELINE / OUR STORY ============ -->
+    <section class="section timeline" id="timeline">
+      <div class="section__head" data-reveal>
+        <h2 class="section__title">Our story, one moment at a time</h2>
+        <p class="section__lead">A few of the memories I keep closest.</p>
+      </div>
+
+      <ol class="timeline__list">
+        <li class="timeline__item" data-reveal>
+          <div class="timeline__marker" aria-hidden="true"></div>
+          <article class="timeline__card glass">
+            <span class="timeline__date">The First Hello</span>
+            <h3 class="timeline__heading">Where it all began</h3>
+            <p>A nervous smile, a conversation that never wanted to end. I didn't know it yet, but everything changed that day.</p>
+          </article>
+        </li>
+        <li class="timeline__item" data-reveal>
+          <div class="timeline__marker" aria-hidden="true"></div>
+          <article class="timeline__card glass">
+            <span class="timeline__date">First Adventure</span>
+            <h3 class="timeline__heading">Getting lost together</h3>
+            <p>Wrong turns, shared snacks, and laughter that echoed down streets we'd never seen. Home stopped being a place and became a person.</p>
+          </article>
+        </li>
+        <li class="timeline__item" data-reveal>
+          <div class="timeline__marker" aria-hidden="true"></div>
+          <article class="timeline__card glass">
+            <span class="timeline__date">The Little Things</span>
+            <h3 class="timeline__heading">Ordinary magic</h3>
+            <p>Morning coffees, quiet Sundays, inside jokes only we understand. The small moments turned out to be the biggest ones.</p>
+          </article>
+        </li>
+        <li class="timeline__item" data-reveal>
+          <div class="timeline__marker" aria-hidden="true"></div>
+          <article class="timeline__card glass">
+            <span class="timeline__date">Today</span>
+            <h3 class="timeline__heading">Celebrating you</h3>
+            <p>Another year of you being wonderfully, impossibly you. Here's to all the chapters still waiting to be written.</p>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ PHOTO COLLAGE ============ -->
+    <section class="section collage" id="collage">
+      <div class="section__head" data-reveal>
+        <h2 class="section__title">A collage of us</h2>
+        <p class="section__lead">Hover to bring each memory to life.</p>
+      </div>
+
+      <div class="collage__grid">
+        <!-- Photo cards use gradient placeholders; swap the CSS
+             background-image for real photos when you have them. -->
+        <figure class="collage__item collage__item--tall" data-reveal data-parallax="0.10">
+          <div class="collage__photo collage__photo--1" role="img" aria-label="A cherished memory"></div>
+          <figcaption class="collage__caption glass">Golden hour, and you</figcaption>
+        </figure>
+        <figure class="collage__item" data-reveal data-parallax="0.05">
+          <div class="collage__photo collage__photo--2" role="img" aria-label="A cherished memory"></div>
+          <figcaption class="collage__caption glass">That perfect laugh</figcaption>
+        </figure>
+        <figure class="collage__item" data-reveal data-parallax="0.14">
+          <div class="collage__photo collage__photo--3" role="img" aria-label="A cherished memory"></div>
+          <figcaption class="collage__caption glass">Somewhere new</figcaption>
+        </figure>
+        <figure class="collage__item collage__item--wide" data-reveal data-parallax="0.08">
+          <div class="collage__photo collage__photo--4" role="img" aria-label="A cherished memory"></div>
+          <figcaption class="collage__caption glass">Just the two of us</figcaption>
+        </figure>
+        <figure class="collage__item" data-reveal data-parallax="0.12">
+          <div class="collage__photo collage__photo--5" role="img" aria-label="A cherished memory"></div>
+          <figcaption class="collage__caption glass">Home is you</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ MESSAGE WALL ============ -->
+    <section class="section wall" id="wall">
+      <div class="section__head" data-reveal>
+        <h2 class="section__title">Leave a little love</h2>
+        <p class="section__lead">Add a birthday wish — it'll stay right here on this wall.</p>
+      </div>
+
+      <form class="wall__form glass" id="wall-form" novalidate data-reveal>
+        <div class="field">
+          <label class="field__label" for="msg-name">Your name</label>
+          <input class="field__input" id="msg-name" name="name" type="text"
+                 maxlength="40" autocomplete="name" placeholder="e.g. Alex" required />
+          <span class="field__error" id="err-name" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="msg-text">Your wish</label>
+          <textarea class="field__input field__input--area" id="msg-text" name="message"
+                    maxlength="240" rows="3" placeholder="Write something from the heart…" required></textarea>
+          <span class="field__hint" id="msg-count">0 / 240</span>
+          <span class="field__error" id="err-text" aria-live="polite"></span>
+        </div>
+
+        <div class="wall__form-actions">
+          <button type="submit" class="btn btn--primary">Add my wish</button>
+          <button type="button" class="btn btn--ghost" id="share-btn">Share this site</button>
+        </div>
+      </form>
+
+      <div class="wall__grid" id="wall-grid" aria-live="polite"></div>
+      <p class="wall__empty" id="wall-empty" hidden>No wishes yet — be the first to leave one 💌</p>
+    </section>
+
+    <!-- ============ MUSIC PLAYER ============ -->
+    <section class="section music" id="music">
+      <div class="section__head" data-reveal>
+        <h2 class="section__title">Our little playlist</h2>
+        <p class="section__lead">A soft, generated melody — press play and let it drift.</p>
+      </div>
+
+      <div class="player glass" data-reveal>
+        <button class="player__play" id="player-play" aria-label="Play or pause the melody" aria-pressed="false">
+          <span class="player__icon player__icon--play" aria-hidden="true">▶</span>
+          <span class="player__icon player__icon--pause" aria-hidden="true">❚❚</span>
+        </button>
+
+        <div class="player__body">
+          <p class="player__track" id="player-track">Serenade in Rose</p>
+          <p class="player__artist">A gentle ambient loop</p>
+          <div class="player__viz" id="player-viz" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="player__volume">
+          <label for="player-vol" class="sr-only">Volume</label>
+          <span class="player__vol-icon" aria-hidden="true">🔊</span>
+          <input type="range" id="player-vol" min="0" max="100" value="55" aria-label="Volume" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <p class="footer__line">Made with <span aria-hidden="true">💛</span> just for you.</p>
+      <button class="btn btn--ghost btn--sm" id="footer-confetti">One more celebration 🎊</button>
+      <p class="footer__fine">Forever &amp; Always · <span id="footer-year"></span></p>
+    </footer>
+
+    <!-- Confetti renders here, above content, pointer-events off -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Toast for share/feedback -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
