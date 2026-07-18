@@ -11,6 +11,8 @@ import ChatPanel from '../components/chat/ChatPanel.vue'
 import MinimapCluster from '../components/hud/MinimapCluster.vue'
 import VehicleHud from '../components/vehicle/VehicleHud.vue'
 import StatusCluster from '../components/status/StatusCluster.vue'
+import NotificationList from '../components/notifications/NotificationList.vue'
+import ProgressBar from '../components/progress/ProgressBar.vue'
 import { useVehicleStore } from '../stores/vehicle'
 
 const settings = useSettingsStore()
@@ -27,6 +29,7 @@ const vehicle = useVehicleStore()
       <Transition name="slide-right" appear>
         <PlayerInfoPanel v-if="player.hudVisible && settings.moduleEnabled('playerInfo')" />
       </Transition>
+      <NotificationList v-if="settings.moduleEnabled('notifications')" class="hud-toasts" />
     </div>
     <div class="hud-region hud-region--bottom-left">
       <Transition name="slide-left" appear>
@@ -34,6 +37,7 @@ const vehicle = useVehicleStore()
       </Transition>
     </div>
     <div class="hud-region hud-region--bottom-center">
+      <ProgressBar class="hud-progress" />
       <Transition name="rise">
         <VehicleHud
           v-if="player.hudVisible && vehicle.active && settings.moduleEnabled('vehicle')"
@@ -74,6 +78,11 @@ const vehicle = useVehicleStore()
   right: 1.5rem;
   flex-direction: column;
   align-items: flex-end;
+  gap: 0.6rem;
+}
+
+.hud-progress {
+  margin-bottom: 0.6rem;
 }
 
 /* Sits above the native GTA minimap, which lives in the bottom-left

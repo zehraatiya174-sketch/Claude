@@ -147,4 +147,37 @@ export function startDevMock() {
   }, 2000)
   setTimeout(() => emitNui('hud:bleeding', 1), 6000)
   setTimeout(() => emitNui('hud:bleeding', 0), 16000)
+
+  // Notifications: rotate through every variant; N pushes one on demand
+  const toastSamples = [
+    { type: 'success', title: 'Payment received', message: 'You received $2,500 from Nova Motors.' },
+    { type: 'error', title: 'Transaction failed', message: 'Insufficient funds in your bank account.' },
+    { type: 'warning', message: 'Your vehicle is running low on fuel.' },
+    { type: 'info', title: 'Job Center', message: 'New delivery routes are available downtown.' },
+    { type: 'ems', title: 'Dispatch', message: 'Medical assistance requested at Legion Square.' },
+    { type: 'police', title: '10-31', message: 'Vehicle theft reported near Vespucci Beach.' },
+    { type: 'admin', title: 'Staff', message: 'Server restart scheduled in 30 minutes.' },
+  ]
+  let toastId = 0
+  let toastIndex = 0
+  const pushToast = () => {
+    emitNui('hud:notify', { id: ++toastId, duration: 6500, ...toastSamples[toastIndex] })
+    toastIndex = (toastIndex + 1) % toastSamples.length
+  }
+  pushToast()
+  setTimeout(pushToast, 900)
+  setTimeout(pushToast, 1900)
+  setInterval(pushToast, 7000)
+
+  // Progress: P starts a linear bar, O a circular dial, X cancels
+  window.addEventListener('keydown', (event) => {
+    const key = event.key.toLowerCase()
+    if (key === 'n') pushToast()
+    if (key === 'p') emitNui('hud:progress:start', { label: 'Repairing engine…', duration: 6000, style: 'linear', canCancel: true })
+    if (key === 'o') emitNui('hud:progress:start', { label: 'Lockpicking', duration: 8000, style: 'circular', canCancel: true })
+    if (key === 'x') emitNui('hud:progress:cancel')
+  })
+  setTimeout(() => {
+    emitNui('hud:progress:start', { label: 'Repairing engine…', duration: 6000, style: 'linear', canCancel: true })
+  }, 1200)
 }
