@@ -1,0 +1,1 @@
+import{t as e}from"./hud.js";function t(){e(`hud:config`,{server:{name:`Huzaifa Roleplay`,logo:`logo.svg`,discord:`discord.gg/huzaifa`,website:`huzaifarp.com`,maxPlayers:128}})}export{t as startDevMock};

@@ -1,0 +1,74 @@
+/*
+ * Glass surface primitives. Every panel in the HUD composes these
+ * classes instead of redefining blur/border/shadow locally, so the
+ * whole interface responds to --hud-blur and --hud-opacity at once.
+ */
+
+.glass {
+  position: relative;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(var(--hud-blur));
+  -webkit-backdrop-filter: blur(var(--hud-blur));
+  opacity: var(--hud-opacity);
+}
+
+/* Subtle top-edge reflection that sells the "expensive" glass look */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(90deg, transparent 5%, var(--glass-light) 50%, transparent 95%);
+  pointer-events: none;
+}
+
+.glass--accent {
+  border-color: rgba(var(--primary-rgb), 0.35);
+  box-shadow:
+    var(--shadow),
+    0 0 24px rgba(var(--primary-rgb), 0.12);
+}
+
+.glass--pill {
+  border-radius: 999px;
+}
+.glass--pill::before {
+  border-radius: 999px 999px 0 0;
+}
+
+/* Thin accent strip used on list rows (chat, notifications, scoreboard) */
+.accent-edge {
+  position: relative;
+  overflow: hidden;
+}
+.accent-edge::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10%;
+  bottom: 10%;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--edge-color, var(--primary));
+  box-shadow: 0 0 10px var(--edge-color, var(--primary));
+}
+
+/* Primary glow used on active icons, focused controls, talking states */
+.glow-primary {
+  color: var(--primary);
+  filter: drop-shadow(0 0 6px rgba(var(--primary-rgb), 0.65));
+}
+
+/* Animated gradient text for headings (server name, scoreboard title) */
+.gradient-text {
+  background: linear-gradient(110deg, var(--text) 20%, var(--primary-light) 45%, var(--primary) 55%, var(--text) 80%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-slide 6s linear infinite;
+}

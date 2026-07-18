@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import './glass.css';
+@import './animations.css';
+
+/*
+ * Global canvas. The HUD renders over the game, so the page itself is
+ * fully transparent and click-through by default; interactive layers
+ * (settings, scoreboard, chat input) re-enable pointer events locally.
+ */
+:root {
+  font-size: calc(16px * var(--hud-scale, 1));
+}
+
+html,
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  font-family: 'Inter Variable', 'SF Pro Display', 'Poppins', system-ui, sans-serif;
+  color: var(--text);
+  font-feature-settings: 'tnum' 1; /* tabular numerals keep counters steady */
+}
+
+/* Browser dev only: mimic in-game backdrop so glass surfaces are visible */
+body.dev-preview {
+  background:
+    radial-gradient(1200px 600px at 70% 20%, #24344d 0%, transparent 60%),
+    radial-gradient(900px 500px at 20% 80%, #3d2f1f 0%, transparent 60%),
+    #101521;
+}
+
+/* Kill switch written by the theme system when animations are disabled */
+.no-animations *,
+.no-animations *::before,
+.no-animations *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Scrollbars on the few scrollable panels (chat, scoreboard, settings) */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--primary-rgb), 0.55);
+  border-radius: 999px;
+}

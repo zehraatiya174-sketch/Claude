@@ -1,0 +1,78 @@
+<script setup>
+/**
+ * Screen-anchored layout. Each region is an absolutely positioned,
+ * click-through container; modules mount into their region and manage
+ * their own visibility, so an empty region costs nothing at runtime.
+ */
+</script>
+
+<template>
+  <div class="hud-root">
+    <div class="hud-region hud-region--top-left"></div>
+    <div class="hud-region hud-region--top-right"></div>
+    <div class="hud-region hud-region--bottom-left"></div>
+    <div class="hud-region hud-region--bottom-center"></div>
+    <div class="hud-region hud-region--bottom-right"></div>
+    <div class="hud-region hud-region--overlay"></div>
+  </div>
+</template>
+
+<style scoped>
+.hud-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hud-region {
+  position: absolute;
+  display: flex;
+  pointer-events: none;
+}
+
+.hud-region--top-left {
+  top: 1.5rem;
+  left: 1.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hud-region--top-right {
+  top: 1.5rem;
+  right: 1.5rem;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Sits above the native GTA minimap, which lives in the bottom-left
+   safe zone — the overlay wraps it without ever covering it. */
+.hud-region--bottom-left {
+  left: 1rem;
+  bottom: 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.hud-region--bottom-center {
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  flex-direction: column;
+  align-items: center;
+}
+
+.hud-region--bottom-right {
+  right: 1.5rem;
+  bottom: 1.25rem;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Full-screen layer for modal modules: scoreboard, radial, settings */
+.hud-region--overlay {
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+}
+</style>
