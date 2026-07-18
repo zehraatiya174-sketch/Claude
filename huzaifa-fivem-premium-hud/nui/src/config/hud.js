@@ -17,6 +17,7 @@ export const hudDefaults = {
     playerInfo: true,
     chat: true,
     minimapOverlay: true,
+    compass: true,
     vehicle: true,
     status: true,
     voice: true,

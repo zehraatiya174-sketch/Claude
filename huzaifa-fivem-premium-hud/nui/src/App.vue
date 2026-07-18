@@ -7,15 +7,21 @@ import { onMounted } from 'vue'
 import { useSettingsStore } from './stores/settings'
 import { usePlayerStore } from './stores/player'
 import { useChatStore } from './stores/chat'
+import { useWorldStore } from './stores/world'
+import { useVehicleStore } from './stores/vehicle'
 import HudRoot from './layouts/HudRoot.vue'
 
 const settings = useSettingsStore()
 const player = usePlayerStore()
 const chat = useChatStore()
+const world = useWorldStore()
+const vehicle = useVehicleStore()
 onMounted(() => {
   settings.init()
   player.init()
   chat.init()
+  world.init()
+  vehicle.init()
 })
 </script>
 

@@ -8,6 +8,7 @@ import { useSettingsStore } from '../stores/settings'
 import { usePlayerStore } from '../stores/player'
 import PlayerInfoPanel from '../components/hud/PlayerInfoPanel.vue'
 import ChatPanel from '../components/chat/ChatPanel.vue'
+import MinimapCluster from '../components/hud/MinimapCluster.vue'
 
 const settings = useSettingsStore()
 const player = usePlayerStore()
@@ -23,7 +24,11 @@ const player = usePlayerStore()
         <PlayerInfoPanel v-if="player.hudVisible && settings.moduleEnabled('playerInfo')" />
       </Transition>
     </div>
-    <div class="hud-region hud-region--bottom-left"></div>
+    <div class="hud-region hud-region--bottom-left">
+      <Transition name="slide-left" appear>
+        <MinimapCluster v-if="player.hudVisible && settings.moduleEnabled('minimapOverlay')" />
+      </Transition>
+    </div>
     <div class="hud-region hud-region--bottom-center"></div>
     <div class="hud-region hud-region--bottom-right"></div>
     <div class="hud-region hud-region--overlay"></div>

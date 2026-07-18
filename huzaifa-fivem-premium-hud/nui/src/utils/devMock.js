@@ -64,4 +64,33 @@ export function startDevMock() {
   window.addEventListener('keydown', (event) => {
     if (event.key.toLowerCase() === 't' && !event.repeat) emitNui('hud:chat:open', true)
   })
+
+  // Location: rotate heading and wander between streets
+  let degrees = 310
+  emitNui('hud:location', {
+    street: 'Alta Street',
+    crossing: 'Vinewood Blvd',
+    zone: 'Mission Row',
+    heading: 'NW',
+    degrees,
+    postal: '412',
+    weather: 'Sunny',
+  })
+  const cardinals = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
+  setInterval(() => {
+    degrees = (degrees + 7) % 360
+    emitNui('hud:location', {
+      degrees,
+      heading: cardinals[Math.round(degrees / 45) % 8],
+    })
+  }, 400)
+
+  // Voice: talk in bursts, hop ranges occasionally
+  emitNui('hud:voice', { available: true, range: 2, radio: 42 })
+  setInterval(() => {
+    emitNui('hud:voice', { talking: Math.random() > 0.5 })
+  }, 2500)
+  setInterval(() => {
+    emitNui('hud:voice', { range: 1 + Math.floor(Math.random() * 3) })
+  }, 8000)
 }
