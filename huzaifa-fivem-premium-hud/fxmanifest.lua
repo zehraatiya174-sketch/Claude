@@ -20,6 +20,7 @@ client_scripts {
     'client/location.lua',
     'client/vehicle.lua',
     'client/voice.lua',
+    'client/chat.lua',
     'client/notify.lua',
     'client/progress.lua',
     'client/radial.lua',
