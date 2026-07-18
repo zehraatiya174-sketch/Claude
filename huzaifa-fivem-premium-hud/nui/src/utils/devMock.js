@@ -176,6 +176,7 @@ export function startDevMock() {
     if (key === 'p') emitNui('hud:progress:start', { label: 'Repairing engine…', duration: 6000, style: 'linear', canCancel: true })
     if (key === 'o') emitNui('hud:progress:start', { label: 'Lockpicking', duration: 8000, style: 'circular', canCancel: true })
     if (key === 'x') emitNui('hud:progress:cancel')
+    if (key === 'r') emitNui('hud:radial', true)
   })
   setTimeout(() => {
     emitNui('hud:progress:start', { label: 'Repairing engine…', duration: 6000, style: 'linear', canCancel: true })

@@ -13,6 +13,7 @@ import VehicleHud from '../components/vehicle/VehicleHud.vue'
 import StatusCluster from '../components/status/StatusCluster.vue'
 import NotificationList from '../components/notifications/NotificationList.vue'
 import ProgressBar from '../components/progress/ProgressBar.vue'
+import RadialMenu from '../components/radial/RadialMenu.vue'
 import { useVehicleStore } from '../stores/vehicle'
 
 const settings = useSettingsStore()
@@ -49,7 +50,9 @@ const vehicle = useVehicleStore()
         <StatusCluster v-if="player.hudVisible && settings.moduleEnabled('status')" />
       </Transition>
     </div>
-    <div class="hud-region hud-region--overlay"></div>
+    <div class="hud-region hud-region--overlay">
+      <RadialMenu />
+    </div>
   </div>
 </template>
 

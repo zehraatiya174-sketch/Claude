@@ -11,6 +11,7 @@ import { useWorldStore } from './stores/world'
 import { useVehicleStore } from './stores/vehicle'
 import { useStatusStore } from './stores/status'
 import { useNotifyStore } from './stores/notify'
+import { useUiStore } from './stores/ui'
 import HudRoot from './layouts/HudRoot.vue'
 
 const settings = useSettingsStore()
@@ -20,8 +21,10 @@ const world = useWorldStore()
 const vehicle = useVehicleStore()
 const status = useStatusStore()
 const notify = useNotifyStore()
+const ui = useUiStore()
 onMounted(() => {
   notify.init()
+  ui.init()
   settings.init()
   player.init()
   chat.init()
