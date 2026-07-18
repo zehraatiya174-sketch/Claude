@@ -37,4 +37,31 @@ export function startDevMock() {
   setInterval(() => {
     emitNui('hud:ping', 30 + Math.floor(Math.random() * 40))
   }, 5000)
+
+  // Chat: seed a believable RP scroll, then trickle new lines
+  const chatSeed = [
+    { role: 'system', author: 'Server', message: 'Welcome to Huzaifa Roleplay! Type /help for commands.' },
+    { role: 'admin', author: 'Kaan [1]', message: 'Server restart in 3 hours — wrap up long scenes.' },
+    { role: 'police', author: 'Officer Reed [23]', message: '10-90 in progress at Legion Square, requesting backup.' },
+    { role: 'ems', author: 'Dr. Vale [45]', message: 'EMS en route to Alta Street, 2 minutes out.' },
+    { role: 'ad', author: 'Nova Motors [67]', message: 'Selling Sultan RS, full tune. Price negotiable.' },
+    { role: 'ooc', author: 'Jax [88]', message: 'Anyone else getting rain? My shaders look wild.' },
+    { role: 'me', author: 'Lena [12]', message: 'checks her watch and sighs.' },
+    { role: 'do', author: 'Lena [12]', message: 'A faint smell of gasoline hangs in the air.' },
+    { role: 'gang', author: 'Vagos [30]', message: 'Meeting at the yard in 10.' },
+    { role: 'family', author: 'Marchetti [7]', message: 'Dinner at the villa tonight, all invited.' },
+    { role: 'local', author: 'Big Mike [102]', message: 'Yo, taxi to the airport? Paying well.' },
+  ]
+  chatSeed.forEach((entry, index) => {
+    setTimeout(() => emitNui('hud:chat:message', entry), 200 * index)
+  })
+  setInterval(() => {
+    const entry = chatSeed[Math.floor(Math.random() * chatSeed.length)]
+    emitNui('hud:chat:message', entry)
+  }, 9000)
+
+  // Press T in the browser to test the chat input like in-game
+  window.addEventListener('keydown', (event) => {
+    if (event.key.toLowerCase() === 't' && !event.repeat) emitNui('hud:chat:open', true)
+  })
 }

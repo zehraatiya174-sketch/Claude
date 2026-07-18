@@ -7,6 +7,7 @@
 import { useSettingsStore } from '../stores/settings'
 import { usePlayerStore } from '../stores/player'
 import PlayerInfoPanel from '../components/hud/PlayerInfoPanel.vue'
+import ChatPanel from '../components/chat/ChatPanel.vue'
 
 const settings = useSettingsStore()
 const player = usePlayerStore()
@@ -14,7 +15,9 @@ const player = usePlayerStore()
 
 <template>
   <div class="hud-root">
-    <div class="hud-region hud-region--top-left"></div>
+    <div class="hud-region hud-region--top-left">
+      <ChatPanel v-if="player.hudVisible && settings.moduleEnabled('chat')" />
+    </div>
     <div class="hud-region hud-region--top-right">
       <Transition name="slide-right" appear>
         <PlayerInfoPanel v-if="player.hudVisible && settings.moduleEnabled('playerInfo')" />
