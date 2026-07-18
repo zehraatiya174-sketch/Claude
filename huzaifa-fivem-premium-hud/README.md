@@ -6,6 +6,13 @@ A premium, AAA-quality heads-up display for FiveM servers. Original design, glas
 ![Framework](https://img.shields.io/badge/framework-QB--Core%20%7C%20ESX%20%7C%20Standalone-blue)
 ![Stack](https://img.shields.io/badge/stack-Vue%203%20%2B%20Vite%20%2B%20Tailwind-42b883)
 
+## Preview
+
+| | |
+| --- | --- |
+| ![HUD overview](screenshots/hud-overview.png) | ![Scoreboard](screenshots/scoreboard.png) |
+| ![Radial menu](screenshots/radial-menu.png) | ![Purple theme](screenshots/settings-theme-purple.png) |
+
 ## Features
 
 - **Player Info Panel** (top right) — server logo & name, player ID, online/max players, 24h clock, date, cash / bank / crypto with rolling numbers and green/red delta flashes, ping and FPS.

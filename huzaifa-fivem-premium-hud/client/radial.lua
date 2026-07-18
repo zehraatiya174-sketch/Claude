@@ -12,7 +12,6 @@ local function setOpen(state)
 end
 
 RegisterCommand('+radial', function()
-    if not Config.Modules.settings then return end
     setOpen(true)
 end, false)
 RegisterCommand('-radial', function()
