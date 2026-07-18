@@ -93,4 +93,42 @@ export function startDevMock() {
   setInterval(() => {
     emitNui('hud:voice', { range: 1 + Math.floor(Math.random() * 3) })
   }, 8000)
+
+  // Vehicle: press V in the browser to hop in/out; drives a fake
+  // acceleration curve with gears, RPM and occasional indicators.
+  let driving = false
+  let simSpeed = 0
+  let vehicleTimer = null
+  const toggleVehicle = () => {
+    driving = !driving
+    if (driving) {
+      emitNui('hud:vehicle:enter', { name: 'Sultan RS', class: 4, seatbelt: false })
+      emitNui('hud:vehicle', {
+        speed: 0, rpm: 12, gear: 'N', fuel: 64, engine: 92, engineOn: true,
+        locked: false, seatbelt: false, cruise: false, nitro: 45,
+        indicatorLeft: false, indicatorRight: false, lights: false,
+      })
+      vehicleTimer = setInterval(() => {
+        simSpeed = Math.max(0, Math.min(240, simSpeed + (Math.random() * 34 - 12)))
+        const gear = simSpeed < 1 ? 'N' : Math.min(6, 1 + Math.floor(simSpeed / 40))
+        emitNui('hud:vehicle', {
+          speed: Math.round(simSpeed),
+          rpm: Math.round(20 + (simSpeed % 40) * 2),
+          gear,
+          fuel: Math.max(5, 64 - simSpeed / 40),
+          indicatorLeft: Math.random() < 0.08,
+        })
+      }, 300)
+    } else {
+      clearInterval(vehicleTimer)
+      simSpeed = 0
+      emitNui('hud:vehicle:exit')
+    }
+  }
+  window.addEventListener('keydown', (event) => {
+    if (event.key.toLowerCase() === 'v' && !event.repeat) toggleVehicle()
+    if (event.key.toLowerCase() === 'b' && driving) emitNui('hud:seatbelt', true)
+    if (event.key.toLowerCase() === 'c' && driving) emitNui('hud:cruise', Math.round(simSpeed))
+  })
+  toggleVehicle()
 }

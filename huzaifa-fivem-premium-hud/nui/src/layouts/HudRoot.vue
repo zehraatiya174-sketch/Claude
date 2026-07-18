@@ -9,9 +9,12 @@ import { usePlayerStore } from '../stores/player'
 import PlayerInfoPanel from '../components/hud/PlayerInfoPanel.vue'
 import ChatPanel from '../components/chat/ChatPanel.vue'
 import MinimapCluster from '../components/hud/MinimapCluster.vue'
+import VehicleHud from '../components/vehicle/VehicleHud.vue'
+import { useVehicleStore } from '../stores/vehicle'
 
 const settings = useSettingsStore()
 const player = usePlayerStore()
+const vehicle = useVehicleStore()
 </script>
 
 <template>
@@ -29,7 +32,13 @@ const player = usePlayerStore()
         <MinimapCluster v-if="player.hudVisible && settings.moduleEnabled('minimapOverlay')" />
       </Transition>
     </div>
-    <div class="hud-region hud-region--bottom-center"></div>
+    <div class="hud-region hud-region--bottom-center">
+      <Transition name="rise">
+        <VehicleHud
+          v-if="player.hudVisible && vehicle.active && settings.moduleEnabled('vehicle')"
+        />
+      </Transition>
+    </div>
     <div class="hud-region hud-region--bottom-right"></div>
     <div class="hud-region hud-region--overlay"></div>
   </div>
