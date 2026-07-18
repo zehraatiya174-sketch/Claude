@@ -5,10 +5,15 @@
  */
 import { onMounted } from 'vue'
 import { useSettingsStore } from './stores/settings'
+import { usePlayerStore } from './stores/player'
 import HudRoot from './layouts/HudRoot.vue'
 
 const settings = useSettingsStore()
-onMounted(() => settings.init())
+const player = usePlayerStore()
+onMounted(() => {
+  settings.init()
+  player.init()
+})
 </script>
 
 <template>

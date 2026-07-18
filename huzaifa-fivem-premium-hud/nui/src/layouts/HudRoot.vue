@@ -4,12 +4,22 @@
  * click-through container; modules mount into their region and manage
  * their own visibility, so an empty region costs nothing at runtime.
  */
+import { useSettingsStore } from '../stores/settings'
+import { usePlayerStore } from '../stores/player'
+import PlayerInfoPanel from '../components/hud/PlayerInfoPanel.vue'
+
+const settings = useSettingsStore()
+const player = usePlayerStore()
 </script>
 
 <template>
   <div class="hud-root">
     <div class="hud-region hud-region--top-left"></div>
-    <div class="hud-region hud-region--top-right"></div>
+    <div class="hud-region hud-region--top-right">
+      <Transition name="slide-right" appear>
+        <PlayerInfoPanel v-if="player.hudVisible && settings.moduleEnabled('playerInfo')" />
+      </Transition>
+    </div>
     <div class="hud-region hud-region--bottom-left"></div>
     <div class="hud-region hud-region--bottom-center"></div>
     <div class="hud-region hud-region--bottom-right"></div>
