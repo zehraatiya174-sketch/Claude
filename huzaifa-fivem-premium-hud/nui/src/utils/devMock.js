@@ -177,7 +177,25 @@ export function startDevMock() {
     if (key === 'o') emitNui('hud:progress:start', { label: 'Lockpicking', duration: 8000, style: 'circular', canCancel: true })
     if (key === 'x') emitNui('hud:progress:cancel')
     if (key === 'r') emitNui('hud:radial', true)
+    if (key === 'tab') {
+      event.preventDefault()
+      emitNui('hud:scoreboard:data', mockPlayers)
+      emitNui('hud:scoreboard', true)
+    }
+    if (key === 'escape') emitNui('hud:scoreboard', false)
   })
+
+  const mockPlayers = [
+    { id: 1, name: 'Kaan Yilmaz', job: 'Staff', gang: null, playtime: 15840, ping: 24, role: 'admin', priority: 1 },
+    { id: 12, name: 'Lena Ortiz', job: 'Mechanic', gang: null, playtime: 9421, ping: 48 },
+    { id: 23, name: 'Marcus Reed', job: 'Police', gang: null, playtime: 30122, ping: 61 },
+    { id: 30, name: 'Diego Vargas', job: 'Unemployed', gang: 'Vagos', playtime: 4880, ping: 95 },
+    { id: 45, name: 'Amara Vale', job: 'EMS', gang: null, playtime: 22110, ping: 33 },
+    { id: 67, name: 'Nova Chen', job: 'Car Dealer', gang: null, playtime: 7301, ping: 140 },
+    { id: 88, name: 'Jax Miller', job: 'Trucker', gang: null, playtime: 1900, ping: 52 },
+    { id: 102, name: 'Big Mike Johnson', job: 'Taxi', gang: null, playtime: 12600, ping: 71 },
+    { id: 314, name: 'You', job: 'Mechanic', gang: null, playtime: 8402, ping: 42 },
+  ]
   setTimeout(() => {
     emitNui('hud:progress:start', { label: 'Repairing engine…', duration: 6000, style: 'linear', canCancel: true })
   }, 1200)

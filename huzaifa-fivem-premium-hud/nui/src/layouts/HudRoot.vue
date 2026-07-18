@@ -14,6 +14,7 @@ import StatusCluster from '../components/status/StatusCluster.vue'
 import NotificationList from '../components/notifications/NotificationList.vue'
 import ProgressBar from '../components/progress/ProgressBar.vue'
 import RadialMenu from '../components/radial/RadialMenu.vue'
+import Scoreboard from '../components/scoreboard/Scoreboard.vue'
 import { useVehicleStore } from '../stores/vehicle'
 
 const settings = useSettingsStore()
@@ -52,6 +53,7 @@ const vehicle = useVehicleStore()
     </div>
     <div class="hud-region hud-region--overlay">
       <RadialMenu />
+      <Scoreboard />
     </div>
   </div>
 </template>
