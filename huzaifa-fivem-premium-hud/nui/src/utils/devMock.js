@@ -183,6 +183,18 @@ export function startDevMock() {
       emitNui('hud:scoreboard', true)
     }
     if (key === 'escape') emitNui('hud:scoreboard', false)
+    if (key === 's' && event.ctrlKey) {
+      event.preventDefault()
+      emitNui('hud:settings', true)
+    }
+    if (key === 'a' && event.ctrlKey) {
+      event.preventDefault()
+      emitNui('hud:admin', true)
+      emitNui('hud:admin:data', {
+        x: 215.76, y: -810.12, z: 30.73, heading: 158.4,
+        vehicles: 42, peds: 118, objects: 336,
+      })
+    }
   })
 
   const mockPlayers = [

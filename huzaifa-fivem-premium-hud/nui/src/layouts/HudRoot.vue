@@ -15,6 +15,8 @@ import NotificationList from '../components/notifications/NotificationList.vue'
 import ProgressBar from '../components/progress/ProgressBar.vue'
 import RadialMenu from '../components/radial/RadialMenu.vue'
 import Scoreboard from '../components/scoreboard/Scoreboard.vue'
+import SettingsPanel from '../components/settings/SettingsPanel.vue'
+import AdminPanel from '../components/settings/AdminPanel.vue'
 import { useVehicleStore } from '../stores/vehicle'
 
 const settings = useSettingsStore()
@@ -54,6 +56,10 @@ const vehicle = useVehicleStore()
     <div class="hud-region hud-region--overlay">
       <RadialMenu />
       <Scoreboard />
+      <SettingsPanel />
+    </div>
+    <div class="hud-region hud-region--mid-left">
+      <AdminPanel />
     </div>
   </div>
 </template>
@@ -120,5 +126,14 @@ const vehicle = useVehicleStore()
   inset: 0;
   align-items: center;
   justify-content: center;
+  gap: 1rem;
+}
+
+/* Admin dev overlay: mid-left, clear of chat and minimap */
+.hud-region--mid-left {
+  left: 1.5rem;
+  top: 45%;
+  flex-direction: column;
+  align-items: flex-start;
 }
 </style>
