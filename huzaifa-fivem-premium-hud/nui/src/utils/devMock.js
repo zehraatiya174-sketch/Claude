@@ -131,4 +131,20 @@ export function startDevMock() {
     if (event.key.toLowerCase() === 'c' && driving) emitNui('hud:cruise', Math.round(simSpeed))
   })
   toggleVehicle()
+
+  // Vitals: slow decay with occasional damage spikes
+  const vitals = { health: 86, armor: 55, food: 71, water: 58, stress: 24, stamina: 100, oxygen: 100 }
+  emitNui('hud:status', { ...vitals })
+  emitNui('hud:temperature', 24)
+  setInterval(() => {
+    vitals.food = Math.max(4, vitals.food - 0.8)
+    vitals.water = Math.max(4, vitals.water - 1.1)
+    vitals.stress = Math.min(100, vitals.stress + (Math.random() < 0.3 ? 4 : 0))
+    if (Math.random() < 0.12) vitals.health = Math.max(8, vitals.health - 12)
+    else vitals.health = Math.min(100, vitals.health + 1)
+    vitals.stamina = 60 + Math.round(Math.random() * 40)
+    emitNui('hud:status', { ...vitals })
+  }, 2000)
+  setTimeout(() => emitNui('hud:bleeding', 1), 6000)
+  setTimeout(() => emitNui('hud:bleeding', 0), 16000)
 }

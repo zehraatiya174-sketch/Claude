@@ -10,6 +10,7 @@ import PlayerInfoPanel from '../components/hud/PlayerInfoPanel.vue'
 import ChatPanel from '../components/chat/ChatPanel.vue'
 import MinimapCluster from '../components/hud/MinimapCluster.vue'
 import VehicleHud from '../components/vehicle/VehicleHud.vue'
+import StatusCluster from '../components/status/StatusCluster.vue'
 import { useVehicleStore } from '../stores/vehicle'
 
 const settings = useSettingsStore()
@@ -39,7 +40,11 @@ const vehicle = useVehicleStore()
         />
       </Transition>
     </div>
-    <div class="hud-region hud-region--bottom-right"></div>
+    <div class="hud-region hud-region--bottom-right">
+      <Transition name="rise" appear>
+        <StatusCluster v-if="player.hudVisible && settings.moduleEnabled('status')" />
+      </Transition>
+    </div>
     <div class="hud-region hud-region--overlay"></div>
   </div>
 </template>
