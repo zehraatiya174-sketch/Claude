@@ -1,0 +1,73 @@
+/*
+ * Shared keyframes + Vue <Transition> classes. Components reference
+ * these by name so motion stays consistent across every module.
+ * All animations are transform/opacity only — compositor-friendly,
+ * no layout thrash, steady 60fps in CEF.
+ */
+
+@keyframes gradient-slide {
+  from { background-position: 200% 0; }
+  to   { background-position: -20% 0; }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(var(--primary-rgb), 0.4)); }
+  50%      { filter: drop-shadow(0 0 12px rgba(var(--primary-rgb), 0.9)); }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.15; }
+}
+
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-2px); }
+  75%      { transform: translateX(2px); }
+}
+
+.anim-pulse   { animation: pulse-soft 1.6s ease-in-out infinite; }
+.anim-glow    { animation: pulse-glow 1.8s ease-in-out infinite; }
+.anim-float   { animation: float-y 3s ease-in-out infinite; }
+.anim-blink   { animation: blink 0.9s steps(1) infinite; }
+.anim-shake   { animation: shake-x 0.35s ease-in-out infinite; }
+
+/* ── Vue transition: slide in from the right (notifications, info panel) */
+.slide-right-enter-active { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; }
+.slide-right-leave-active { transition: transform 0.25s cubic-bezier(0.55, 0, 0.55, 0.2), opacity 0.25s ease; }
+.slide-right-enter-from,
+.slide-right-leave-to { transform: translateX(24px) scale(0.98); opacity: 0; }
+
+/* ── slide in from the left (chat, keybinds) */
+.slide-left-enter-active { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; }
+.slide-left-leave-active { transition: transform 0.25s ease, opacity 0.25s ease; }
+.slide-left-enter-from,
+.slide-left-leave-to { transform: translateX(-24px); opacity: 0; }
+
+/* ── rise from below (vehicle HUD, status rings, progress bar) */
+.rise-enter-active { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease; }
+.rise-leave-active { transition: transform 0.3s ease, opacity 0.3s ease; }
+.rise-enter-from,
+.rise-leave-to { transform: translateY(28px); opacity: 0; }
+
+/* ── scale pop (radial menu, scoreboard, settings) */
+.pop-enter-active { transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.25s ease; }
+.pop-leave-active { transition: transform 0.2s ease, opacity 0.2s ease; }
+.pop-enter-from,
+.pop-leave-to { transform: scale(0.92); opacity: 0; }
+
+/* ── plain fade */
+.fade-enter-active,
+.fade-leave-active { transition: opacity 0.3s ease; }
+.fade-enter-from,
+.fade-leave-to { opacity: 0; }
